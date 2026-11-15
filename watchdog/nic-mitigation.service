@@ -1,0 +1,14 @@
+[Unit]
+Description=atlas01 NIC TX-offload mitigation (I219-LM hardware-unit-hang fix)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Give the uplink a moment to settle on a hung-then-recovered boot
+Environment=IFACE=
+ExecStart=/opt/atlas/watchdog/nic-mitigation.sh
+
+[Install]
+WantedBy=multi-user.target

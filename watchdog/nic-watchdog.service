@@ -1,0 +1,19 @@
+[Unit]
+Description=atlas01 NIC hang watchdog (I219-LM hardware-unit-hang recovery)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# IFACE=eth0        # override auto-detect if the uplink name ever changes
+# GATEWAY=192.168.0.1
+# CHECK_EVERY=30
+# FAIL_THRESHOLD=3
+# REBOOT_ON_HANG=1
+EnvironmentFile=-/etc/nic-watchdog.conf
+ExecStart=/opt/atlas/watchdog/nic-watchdog.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
