@@ -96,7 +96,7 @@ ssh root@$JOIN_IP 'cat /etc/pve/sdn/zones.cfg /etc/pve/sdn/vnets.cfg 2>&1'
 
 **Audit for hardcoded references to the retired IP/hostname:**
 ```bash
-grep -rn "$RETIRED_IP\b" ~/gitupdates/ 2>/dev/null | grep -v "\.git/"
+grep -rn "$RETIRED_IP\b" ~/Projects/ 2>/dev/null | grep -v "\.git/"
 ```
 
 ## Phase 1 — leave the cluster as `$SURVIVOR`

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tasks-viewer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tasks-viewer
+  template:
+    metadata:
+      labels:
+        app: tasks-viewer
+    spec:
+      containers:
+      - name: tasks-viewer
+        image: ghcr.io/devopsjourneyman/tasks-viewer:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DATA_DIR
+          value: /data
+        volumeMounts:
+        - name: shared-data
+          mountPath: /data
+          readOnly: true
+      volumes:
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: tasks-viewer-pvc

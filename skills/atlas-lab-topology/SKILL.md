@@ -69,8 +69,8 @@ re-verified live.
 | 301 | atlas-mcp | atlas02 | 192.168.0.30 | MCP services (calendar, filesystem, proxmox, research, tasks, memory) |
 | 303 | atlas-git | atlas02 | 192.168.0.32 | Forgejo (self-hosted git server) |
 
-CT 202 (Tesla) and CT 204 (nero) retired 2026-07-18. `santiago-lxc` (old CT 200, Docker/n8n)
-no longer exists — see Archive.
+CT 204 (nero) retired 2026-07-18. **CT 202 is now `Fortuna` (an active agent container, added ~Aug 2026)** — the Archive note about "CT 202 (Tesla) retired" refers to the *old* container that was replaced. `santiago-lxc` (old CT 200, Docker/n8n) no longer exists — see Archive.
+**Autostart (2026-08-31):** zeus01 (VM 101) `order=1`, Santiago (203) `order=3`, Ramon (201) `order=4`; Fortuna (202) has **no** startup order — left stopped on host reboots until manually started.
 
 ### Cluster Access
 
@@ -130,7 +130,10 @@ kubectl apply -f <file> -n dev               # Apply to dev namespace
 
 ## Known Issues
 
+- **atlas01 recurring NIC hangs (Intel I219-LM "hardware unit hang", CONFIRMED 2026-08-31)**: drops from the cluster with "Failed to receive the leave message" (Aug 13 ×3, Aug 20, Aug 31 03:12); powered-on but silent, recovers only after reboot. Known M920q Tiny bug. Fix package in repo `watchdog/`: TX-offload mitigation (tso/gso/lro off) + NIC watchdog service (flap → e1000e rebind → reboot, with loop-prevention guards). Apply on next clean boot; also update NIC FW/BIOS; fallback = USB NIC for uplink.
 - **atlas-status**: Docker socket unavailable in k3s (containerd runtime). Dashboard cannot query running containers via Docker API.
+- **No HA configured** (`/cluster/ha/resources` empty; guest disks on local lvmthin) — nothing auto-migrates if a node dies. Agent state IS safe: nightly pull-backup on atlas03 (`/Atlaspool/backups/`, ramon/santiago hermes homes + services).
+- **atlas01 has no BMC** (M920q Tiny) — no remote power control; only a physical power cycle. Consider smart plug for remote hard-reset.
 
 ---
 
